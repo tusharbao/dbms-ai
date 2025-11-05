@@ -1,0 +1,144 @@
+# Pratical No 3
+
+def print_board(board):
+    for row in board:
+        print(row)
+
+def is_safe(board, row, col, N):
+    # Check column
+    for i in range(row):
+        if board[i][col] == 1:
+            return False
+
+    # Check upper-left diagonal
+    i, j = row - 1, col - 1
+    while i >= 0 and j >= 0:
+        if board[i][j] == 1:
+            return False
+        i -= 1
+        j -= 1
+
+    # Check upper-right diagonal
+    i, j = row - 1, col + 1
+    while i >= 0 and j < N:
+        if board[i][j] == 1:
+            return False
+        i -= 1
+        j += 1
+
+    return True
+
+def solve_n_queens(board, row, N):
+    if row == N:
+        return True
+    for col in range(N):
+        if is_safe(board, row, col, N):
+            board[row][col] = 1
+            if solve_n_queens(board, row + 1, N):
+                return True
+            board[row][col] = 0
+    return False
+
+# Main
+print("Enter the number of queens:")
+N = int(input())
+board = [[0] * N for _ in range(N)]
+
+if solve_n_queens(board, 0, N):
+    print_board(board)
+else:
+    print("No solution exists.")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'''# Practical No. 3 - N Queens Problem
+
+# Function to print the chessboard
+def print_board(board):
+    for row in board:                 # Har row ko board me se print karega
+        print(row)                    # Example: [0, 1, 0, 0]
+
+# Function to check if queen ko safe jagah pe rakh sakte hai
+def is_safe(board, row, col, N):
+    # Check same column me koi queen to nahi
+    for i in range(row):              # Upar ke rows me check karega
+        if board[i][col] == 1:        # Agar same column me queen mili
+            return False              # To safe nahi hai
+
+    # Check upper-left diagonal (left upar side)
+    i, j = row - 1, col - 1           # Ek step upar-left se check start
+    while i >= 0 and j >= 0:          # Jab tak board ke andar ho
+        if board[i][j] == 1:          # Agar koi queen milti hai
+            return False              # Safe nahi hai
+        i -= 1                        # Ek row upar jao
+        j -= 1                        # Ek column left jao
+
+    # Check upper-right diagonal (right upar side)
+    i, j = row - 1, col + 1           # Ek step upar-right se check start
+    while i >= 0 and j < N:           # Jab tak board ke andar ho
+        if board[i][j] == 1:          # Agar koi queen milti hai
+            return False              # Safe nahi hai
+        i -= 1                        # Ek row upar jao
+        j += 1                        # Ek column right jao
+
+    return True                       # Agar kahin bhi queen nahi mili, safe hai
+
+# Recursive function to solve N-Queens
+def solve_n_queens(board, row, N):
+    if row == N:                      # Agar sab rows me queen place ho gayi
+        return True                   # Solution mil gaya
+    for col in range(N):              # Har column me try karega queen rakhne ka
+        if is_safe(board, row, col, N):   # Check karega safe hai ya nahi
+            board[row][col] = 1       # Queen rakh do
+            if solve_n_queens(board, row + 1, N):  # Next row ke liye call karo
+                return True            # Agar solution mil gaya to return
+            board[row][col] = 0        # Agar solution nahi mila to backtrack karo (queen hata do)
+    return False                       # Agar koi column me queen nahi rakh sakte, return False
+
+# --- Main Program Starts ---
+print("Enter the number of queens:")   # User se number of queens input lena
+N = int(input())                       # Input ko integer me convert karna
+
+# N x N board banana, jisme initially sab 0 (empty) honge
+board = [[0] * N for _ in range(N)]
+
+# Function call karna to solve the problem
+if solve_n_queens(board, 0, N):        # Agar solution mil gaya
+    print_board(board)                 # Board print karo
+else:
+    print("No solution exists.")       # Agar solution nahi mila to message print karo
+    
+    
+    
+OUTPUT
+
+Enter the number of queens:
+4
+[0, 1, 0, 0]
+[0, 0, 0, 1]
+[1, 0, 0, 0]
+[0, 0, 1, 0]
+
+Enter the number of queens:
+3
+No solution exists.
+
+
+'''

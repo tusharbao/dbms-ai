@@ -1,0 +1,234 @@
+#ai 2
+
+import math
+# Initialize board
+board = [' ' for _ in range(9)]
+
+def print_board():
+    print("\n")
+    for i in range(3):
+        print(" | ".join(board[i*3:(i+1)*3]))
+        if i < 2:
+            print("---------")
+    print("\n")
+
+def is_winner(brd, player):
+    win_conditions = [
+        [0,1,2], [3,4,5], [6,7,8],  # rows
+        [0,3,6], [1,4,7], [2,5,8],  # columns
+        [0,4,8], [2,4,6]            # diagonals
+    ]
+    return any(all(brd[i] == player for i in combo) for combo in win_conditions)
+
+def is_draw(brd):
+    return ' ' not in brd
+
+def get_valid_moves(brd):
+    return [i for i in range(9) if brd[i] == ' ']
+
+def minimax(brd, depth, alpha, beta, maximizing):
+    if is_winner(brd, 'O'):
+        return 1
+    elif is_winner(brd, 'X'):
+        return -1
+    elif is_draw(brd):
+        return 0
+
+    if maximizing:
+        max_eval = -math.inf
+        for move in get_valid_moves(brd):
+            brd[move] = 'O'
+            eval = minimax(brd, depth + 1, alpha, beta, False)
+            brd[move] = ' '
+            max_eval = max(max_eval, eval)
+            alpha = max(alpha, eval)
+            if beta <= alpha:
+                break  # Beta cut-off
+        return max_eval
+    else:
+        min_eval = math.inf
+        for move in get_valid_moves(brd):
+            brd[move] = 'X'
+            eval = minimax(brd, depth + 1, alpha, beta, True)
+            brd[move] = ' '
+            min_eval = min(min_eval, eval)
+            beta = min(beta, eval)
+            if beta <= alpha:
+                break  # Alpha cut-off
+        return min_eval
+
+def best_move():
+    best_score = -math.inf
+    move = None
+    for i in get_valid_moves(board):
+        board[i] = 'O'
+        score = minimax(board, 0, -math.inf, math.inf, False)
+        board[i] = ' '
+        if score > best_score:
+            best_score = score
+            move = i
+    return move
+
+# Game loop
+print("Welcome to Tic-Tac-Toe!")
+print("You are X, AI is O.")
+print_board()
+
+while True:
+    # User move
+    user = int(input("Enter your move (0-8): "))
+    if board[user] != ' ':
+        print("Invalid move. Try again.")
+        continue
+    board[user] = 'X'
+    print_board()
+
+    if is_winner(board, 'X'):
+        print("You win!")
+        break
+    if is_draw(board):
+        print("It's a draw!")
+        break
+
+    # AI move
+    ai = best_move()
+    board[ai] = 'O'
+    print("AI played at position", ai)
+    print_board()
+
+    if is_winner(board, 'O'):
+        print("AI wins!")
+        break
+    if is_draw(board):
+        print("It's a draw!")
+        break
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'''import math   # math module import kiya infinity value (-inf, inf) ke liye
+
+# 3x3 tic-tac-toe board banaya (9 cells), initially sab empty hain (' ')
+board = [' ' for _ in range(9)]
+
+
+def print_board():   # function board ko print karne ke liye
+    print("\n")
+    for i in range(3):   # 3 rows ke liye loop
+        print(" | ".join(board[i*3:(i+1)*3]))   # har row ke 3 cells print karega with '|'
+        if i < 2:   # last row ke baad line mat print karo
+            print("---------")   # horizontal separator line
+    print("\n")
+
+
+def is_winner(brd, player):   # check karega ki koi player jeet gaya ya nahi
+    win_conditions = [        # possible winning combinations (indexes)
+        [0,1,2], [3,4,5], [6,7,8],  # rows
+        [0,3,6], [1,4,7], [2,5,8],  # columns
+        [0,4,8], [2,4,6]            # diagonals
+    ]
+    # agar kisi bhi winning combo me 3 same symbols hain to True return karega
+    return any(all(brd[i] == player for i in combo) for combo in win_conditions)
+
+
+def is_draw(brd):   # check karega ki draw hua ya nahi
+    return ' ' not in brd   # agar board me koi empty cell nahi bacha to draw hai
+
+
+def get_valid_moves(brd):   # valid (empty) cells return karega
+    return [i for i in range(9) if brd[i] == ' ']   # sirf empty cells ke index list karega
+
+
+def minimax(brd, depth, alpha, beta, maximizing):   # minimax algorithm with alpha-beta pruning
+    # base conditions — check if game end ho gaya
+    if is_winner(brd, 'O'):   # agar AI ('O') jeet gaya
+        return 1              # positive score return
+    elif is_winner(brd, 'X'): # agar human ('X') jeet gaya
+        return -1             # negative score return
+    elif is_draw(brd):        # agar draw hua
+        return 0              # score 0 return
+
+    if maximizing:   # AI ka turn (maximize score)
+        max_eval = -math.inf   # shuru me lowest value
+        for move in get_valid_moves(brd):   # har possible move ke liye
+            brd[move] = 'O'   # move apply karo
+            eval = minimax(brd, depth + 1, alpha, beta, False)  # opponent ka move simulate karo
+            brd[move] = ' '   # move undo karo (backtrack)
+            max_eval = max(max_eval, eval)   # best score choose karo
+            alpha = max(alpha, eval)         # alpha update karo
+            if beta <= alpha:                # beta cut-off (branch prune)
+                break
+        return max_eval
+
+    else:   # human player ka turn (minimize score)
+        min_eval = math.inf    # shuru me highest value
+        for move in get_valid_moves(brd):   # har possible move ke liye
+            brd[move] = 'X'   # move apply karo
+            eval = minimax(brd, depth + 1, alpha, beta, True)  # AI ka move simulate karo
+            brd[move] = ' '   # move undo karo
+            min_eval = min(min_eval, eval)   # best (lowest) score choose karo
+            beta = min(beta, eval)           # beta update karo
+            if beta <= alpha:                # alpha cut-off
+                break
+        return min_eval
+
+
+def best_move():   # AI ke liye best move find karega
+    best_score = -math.inf   # start with lowest possible score
+    move = None
+    for i in get_valid_moves(board):   # har valid move ke liye check karo
+        board[i] = 'O'   # temporarily move lagao
+        score = minimax(board, 0, -math.inf, math.inf, False)  # minimax call karo
+        board[i] = ' '   # move undo karo
+        if score > best_score:   # agar yeh move best hai
+            best_score = score   # score update karo
+            move = i             # move store karo
+    return move   # final best move return karo
+
+
+# --- Game Starts Here ---
+print("Welcome to Tic-Tac-Toe!")   # welcome message
+print("You are X, AI is O.")       # player info
+print_board()                      # empty board print karo
+
+
+while True:   # infinite game loop until win/draw
+    # ---- USER MOVE ----
+    user = int(input("Enter your move (0-8): "))   # user se cell number input lo
+    if board[user] != ' ':                         # agar cell occupied hai
+        print("Invalid move. Try again.")          # warning do
+        continue                                   # firse input lo
+    board[user] = 'X'                              # user ka move lagao
+    print_board()                                  # updated board print karo
+
+    if is_winner(board, 'X'):                      # agar user jeet gaya
+        print("You win!")                          # message print karo
+        break
+    if is_draw(board):                             # agar draw hua
+        print("It's a draw!")                      # message print karo
+        break
+
+    # ---- AI MOVE ----
+    ai = best_move()                               # best move find karo
+    board[ai] = 'O'                                # AI ka move lagao
+    print("AI played at position", ai)              # AI ka move dikhao
+    print_board()                                  # board print karo
+
+    if is_winner(board, 'O'):                      # agar AI jeet gaya
+        print("AI wins!")                          # message print karo
+        break
+    if is_draw(board):                             # agar draw hua
+        print("It's a draw!")                      # message print karo
+        break
+'''

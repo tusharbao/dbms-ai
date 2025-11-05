@@ -1,0 +1,297 @@
+-- Step 1: Create Database
+CREATE DATABASE studentdb;
+
+-- Step 2: Select Database
+USE studentdb;
+
+-- Step 3: Create Table
+CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    age INT,
+    grade VARCHAR(10)
+);
+
+-- Step 4: Show Tables
+SHOW TABLES;
+
+######python###################################################
+
+import mysql.connector  # type: ignore
+
+# --- Database Connection ---
+def connect_db():
+    return mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="avcoe",
+        database="studentdb"
+    )
+
+# --- Add a new student ---
+def add_student(name, age, grade):
+    db = connect_db()
+    cursor = db.cursor()
+    query = "INSERT INTO students (name, age, grade) VALUES (%s, %s, %s)"
+    cursor.execute(query, (name, age, grade))
+    db.commit()
+    print("Student added successfully.")
+    db.close()
+
+# --- View all students ---
+def view_students():
+    db = connect_db()
+    cursor = db.cursor()
+    cursor.execute("SELECT * FROM students")
+    rows = cursor.fetchall()
+    print("\n--- Student List ---")
+    for row in rows:
+        print(f"ID: {row[0]} | Name: {row[1]} | Age: {row[2]} | Grade: {row[3]}")
+    db.close()
+
+# --- Edit student details ---
+def edit_student(student_id, name, age, grade):
+    db = connect_db()
+    cursor = db.cursor()
+    query = "UPDATE students SET name=%s, age=%s, grade=%s WHERE id=%s"
+    cursor.execute(query, (name, age, grade, student_id))
+    db.commit()
+    print("Student updated successfully.")
+    db.close()
+
+# --- Delete a student ---
+def delete_student(student_id):
+    db = connect_db()
+    cursor = db.cursor()
+    query = "DELETE FROM students WHERE id=%s"
+    cursor.execute(query, (student_id,))
+    db.commit()
+    print("Student deleted successfully.")
+    db.close()
+
+# --- Search student by name ---
+def search_student(name):
+    db = connect_db()
+    cursor = db.cursor()
+    query = "SELECT * FROM students WHERE name LIKE %s"
+    cursor.execute(query, (f"%{name}%",))
+    results = cursor.fetchall()
+    if results:
+        print("\n--- Search Results ---")
+        for row in results:
+            print(f"ID: {row[0]} | Name: {row[1]} | Age: {row[2]} | Grade: {row[3]}")
+    else:
+        print("No matching students found.")
+    db.close()
+
+# --- Main Menu ---
+def main():
+    while True:
+        print("\n--- Student Database Menu ---")
+        print("1. Add Student")
+        print("2. View Students")
+        print("3. Edit Student")
+        print("4. Delete Student")
+        print("5. Search Student")
+        print("6. Exit")
+        choice = input("Enter your choice (1-6): ")
+
+        if choice == '1':
+            name = input("Enter name: ")
+            age = int(input("Enter age: "))
+            grade = input("Enter grade: ")
+            add_student(name, age, grade)
+        elif choice == '2':
+            view_students()
+        elif choice == '3':
+            student_id = int(input("Enter student ID to edit: "))
+            name = input("Enter new name: ")
+            age = int(input("Enter new age: "))
+            grade = input("Enter new grade: ")
+            edit_student(student_id, name, age, grade)
+        elif choice == '4':
+            student_id = int(input("Enter student ID to delete: "))
+            delete_student(student_id)
+        elif choice == '5':
+            name = input("Enter name to search: ")
+            search_student(name)
+        elif choice == '6':
+            print("Exiting program.")
+            break
+        else:
+            print("Invalid choice. Please try again.")
+
+# --- Entry Point ---
+if __name__ == "__main__":
+    main()
+######################Execution Steps (in Command Prompt):###########################
+
+C:\Users\AIDS> cd "C:\Users\AIDS\Documents"
+C:\Users\AIDS\Documents> python student_db.py
+
+#########sample######################
+
+--- Student Database Menu ---
+1. Add Student
+2. View Students
+3. Edit Student
+4. Delete Student
+5. Search Student
+6. Exit
+Enter your choice (1-6): 1
+Enter name: abc
+Enter age: 20
+Enter grade: A
+Student added successfully.
+
+Enter your choice (1-6): 1
+Enter name: plo
+Enter age: 19
+Enter grade: B
+Student added successfully.
+
+Enter your choice (1-6): 2
+--- Student List ---
+ID: 1 | Name: abc | Age: 20 | Grade: A
+ID: 2 | Name: plo | Age: 19 | Grade: B
+  
+#################MySQL Table After Execution:###############
+USE studentdb;
+SELECT * FROM students;
+
+
+
+
+
+
+
+
+
+
+
+
+
+//explanation
+
+🧩 Step 1: MySQL Part
+CREATE DATABASE studentdb;
+
+
+👉 Naya database banata hai jiska naam studentdb hai.
+
+USE studentdb;
+
+
+👉 Is command se hum us database ke andar kaam karte hain.
+
+CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    age INT,
+    grade VARCHAR(10)
+);
+
+
+👉 students naam ki table banai gayi hai jisme 4 columns hain:
+
+id → automatically badhta hai (unique ID har student ke liye)
+
+name → student ka naam
+
+age → student ki age
+
+grade → uska grade (A/B/C...)
+
+SHOW TABLES;
+
+
+👉 Ye command dikhata hai ki current database me kaunsi tables hain.
+
+🐍 Step 2: Python Code Explanation
+🔗 Database se connect karna:
+def connect_db():
+    return mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="avcoe",
+        database="studentdb"
+    )
+
+
+👉 Ye function MySQL database se connection banata hai.
+user="root" aur password="avcoe" aapke system ke login details hain.
+
+🟢 Add Student (Insert Record):
+def add_student(name, age, grade):
+    db = connect_db()
+    cursor = db.cursor()
+    query = "INSERT INTO students (name, age, grade) VALUES (%s, %s, %s)"
+    cursor.execute(query, (name, age, grade))
+    db.commit()
+    print("Student added successfully.")
+    db.close()
+
+
+👉 Ye function user se naam, age aur grade lekar students table me naya record add karta hai.
+db.commit() data ko permanently save karta hai.
+
+📋 View Students (Display All Records):
+def view_students():
+    cursor.execute("SELECT * FROM students")
+
+
+👉 Ye saare students ko fetch karke print karta hai.
+Output me ID, Name, Age, aur Grade show hota hai.
+
+✏️ Edit Student (Update Record):
+def edit_student(student_id, name, age, grade):
+    query = "UPDATE students SET name=%s, age=%s, grade=%s WHERE id=%s"
+
+
+👉 Ye function kisi student ke ID ke base par uske details update karta hai.
+
+❌ Delete Student:
+def delete_student(student_id):
+    query = "DELETE FROM students WHERE id=%s"
+
+
+👉 Ye function given ID wala student record delete karta hai.
+
+🔍 Search Student by Name:
+def search_student(name):
+    query = "SELECT * FROM students WHERE name LIKE %s"
+
+
+👉 Ye function name ke basis par students ko dhoondhta hai (partial match bhi possible).
+
+🧭 Main Menu:
+while True:
+    print("\n--- Student Database Menu ---")
+    ...
+
+
+👉 Ye menu-based system user ko options deta hai —
+Add, View, Edit, Delete, Search, Exit.
+User input ke according related function call hota hai.
+
+⚙️ Execution Steps
+
+File ko student_db.py ke naam se save karo.
+
+Command Prompt me jao:
+
+cd "C:\Users\AIDS\Documents"
+python student_db.py
+
+
+Menu khul jaayega → Option choose karo aur student data manage karo.
+
+🧠 Example Output:
+--- Student Database Menu ---
+1. Add Student
+2. View Students
+3. Edit Student
+4. Delete Student
+5. Search Student
+6. Exit
+ 

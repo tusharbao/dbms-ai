@@ -1,0 +1,158 @@
+CREATE DATABASE Payment1;
+USE Payment1;
+
+CREATE TABLE Payment (
+    cust_id INT,
+    amount INT,
+    mode VARCHAR(20),
+    payment_id INT PRIMARY KEY
+);
+
+INSERT INTO Payment (cust_id, amount, mode, payment_id)
+VALUES
+(1, 200, 'online', 10),
+(2, 300, 'online', 11),
+(3, 500, 'offline', 12);
+
+SELECT * FROM Payment;
+
+UPDATE Payment
+SET amount = 600
+WHERE payment_id = 12;
+
+SELECT * FROM Payment;
+
+SELECT * FROM Payment
+WHERE mode = 'online';
+
+SELECT COUNT(*) AS total_payments
+FROM Payment;
+
+DELETE FROM Payment
+WHERE payment_id = 11;
+
+SELECT * FROM Payment;
+
+
+
+
+
+
+
+
+
+
+//🟩 1️⃣ CREATE DATABASE Payment1;
+
+➡️ Ye command ek naya database banata hai jiska naam Payment1 hai.
+Soch lo ye ek folder jaisa hai jisme hum tables (data) store karte hain.
+
+🟩 2️⃣ USE Payment1;
+
+➡️ Ye command MySQL ko bolta hai ki ab hum Payment1 database ke andar kaam karenge.
+(Like — “ab is folder ke andar kaam karna hai.”)
+
+🟩 3️⃣ CREATE TABLE Payment (...);
+
+➡️ Ye ek table banata hai jiska naam Payment hai.
+Table ka matlab hota hai rows & columns ka data structure — jaise Excel sheet.
+
+Column details:
+
+cust_id INT → customer ka ID number (integer me).
+
+amount INT → payment ki amount (integer me).
+
+mode VARCHAR(20) → payment ka mode (like “online”, “offline”).
+VARCHAR(20) ka matlab hai max 20 characters tak likh sakte ho.
+
+payment_id INT PRIMARY KEY → ye har record ke liye unique ID hai.
+PRIMARY KEY ka matlab: duplicate nahi chalega, aur empty bhi nahi hoga.
+
+🟩 4️⃣ INSERT INTO Payment (...) VALUES (...);
+
+➡️ Ye command table me data insert karta hai.
+Yahan hum 3 records add kar rahe hain:
+
+cust_id	amount	mode	payment_id
+1	200	online	10
+2	300	online	11
+3	500	offline	12
+🟩 5️⃣ SELECT * FROM Payment;
+
+➡️ SELECT * ka matlab hai — table ke saare columns aur saare rows dikhao.
+Yani abhi tak insert hua data screen par show karega.
+
+🟩 6️⃣ UPDATE Payment SET amount = 600 WHERE payment_id = 12;
+
+➡️ Ye command ek existing record update karta hai.
+Yahan hum payment_id = 12 wale record ka amount 500 se badhakar 600 kar rahe hain.
+
+🟩 7️⃣ SELECT * FROM Payment;
+
+➡️ Ab dobara table dekhenge, to payment_id 12 wale record me amount 600 dikhega.
+
+🟩 8️⃣ SELECT * FROM Payment WHERE mode = 'online';
+
+➡️ Ye command sirf un records ko dikhata hai jinka mode = 'online' hai.
+Yani offline wale record show nahi honge.
+
+🟩 9️⃣ SELECT COUNT(*) AS total_payments FROM Payment;
+
+➡️ COUNT(*) table me kitne total records hain ye count karta hai.
+AS total_payments ka matlab hai — output column ka naam total_payments rakho.
+(Example output: total_payments = 3)
+
+🟩 🔟 DELETE FROM Payment WHERE payment_id = 11;
+
+➡️ Ye command payment_id = 11 wale record ko permanently delete kar deta hai table se.
+
+🟩 11️⃣ SELECT * FROM Payment;
+
+➡️ Ab dobara table dekhne par, payment_id 11 wala record delete ho chuka hoga.
+Sirf 2 records bache honge — IDs 10 aur 12.
+
+✅ Final Output (after all operations):
+cust_id	amount	mode	payment_id
+1	200	online	10
+3	600	offline	12
+
+
+
+
+executed code
+
+
+mysql>  create database Payment1; Query OK, 1 row affected (0.153 sec) mysql> use Payment1; Database changed mysql>  create table Payment(cust_id int, amount int, mode varchar(20), payment_id int); 
+Query OK, 0 rows affected (0.283 sec) mysql>  insert into Payment(cust_id , amount , mode , payment_id ) values(1,200,'online',10),(2,300,'online',11),(3,500,'offline',12); 
+Query OK, 3 rows affected (0.139 sec) Records: 3  Duplicates: 0  Warnings: 0 mysql> select * from Payment; 
+cust_id 	amount 	mode 	payment_id 
+1 	200 	online 	10 
+2 	300 	online 	11 
+3 	500 	offline 	12 
+ 
+3 rows in set (0.008 sec) 
+mysql> UPDATE Payment SET amount = 600 WHERE payment_id = 12; 
+Query OK, 1 row affected (0.075 sec) Rows matched: 1  Changed: 1  Warnings: 0 mysql> select * from Payment; 
+cust_id 	amount 	mode 	payment_id 
+1 	200 	online 	10 
+2 	300 	online 	11 
+3 	600 	offline 	12 
+ 
+3 rows in set (0.011 sec) mysql> SELECT * FROM Payment WHERE mode = 'online'; 
+ 
+cust_id 	amount 	mode 	payment_id 
+1 	200 	online 	10 
+2 	300 	online 	11 
+2 rows in set (0.008 sec) mysql> SELECT COUNT(*) AS total_payments FROM Payment; 
+total_payments 
+3 
+1	row in set (0.083 sec) 
+mysql> DELETE FROM Payment WHERE payment_id = 11; Query OK, 1 row affected (0.111 sec) mysql>  select * from Payment; 
+cust_id 	amount 	mode 	payment_id 
+1 	200 	online 	10 
+3 	600 	offline 	12 
+ 
+2	rows in set (0.009 sec) 
+ 
+

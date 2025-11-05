@@ -1,0 +1,76 @@
+# Pratical No 4
+
+def selection_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        min_index = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_index]:
+                min_index = j
+        arr[i], arr[min_index] = arr[min_index], arr[i]
+    return arr
+
+# Take user input
+print("Enter numbers separated by spaces:")
+user_input = input()
+data = list(map(int, user_input.split()))
+
+# Sort and display
+sorted_data = selection_sort(data)
+print("Sorted array:", sorted_data)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'''# Practical No. 4 - Selection Sort Algorithm
+
+# Function to perform Selection Sort
+def selection_sort(arr):
+    n = len(arr)                       # List (array) ka size nikal rahe hai
+    for i in range(n):                 # Outer loop har element ke liye chalega
+        min_index = i                  # Assume karo current index i sabse chhota hai
+        for j in range(i + 1, n):      # Inner loop next elements check karega
+            if arr[j] < arr[min_index]:# Agar koi element aur chhota mila
+                min_index = j           # Uska index min_index me store karo
+        # Swap current element with smallest found element
+        arr[i], arr[min_index] = arr[min_index], arr[i]
+    return arr                         # Sorted array return karo
+
+# --- Main Program Starts ---
+print("Enter numbers separated by spaces:")  # User se input lene ke liye message print
+user_input = input()                          # User se input lena (e.g., 5 3 8 2)
+data = list(map(int, user_input.split()))     # Input ko numbers ki list me convert karna
+
+# Sorting function call
+sorted_data = selection_sort(data)            # selection_sort function call karke sort karna
+
+# Print sorted result
+print("Sorted array:", sorted_data)           # Sorted list display karna
+ Simple Explanation:
+Ye program Selection Sort algorithm use karta hai —
+har step me smallest element find karta hai aur usko starting position pe swap karta hai.
+
+
+
+OUTPUT
+
+Enter numbers separated by spaces:
+64 25 12 22 11
+Sorted array: [11, 12, 22, 25, 64]
+
+'''

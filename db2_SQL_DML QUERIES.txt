@@ -1,0 +1,354 @@
+CREATE DATABASE Company;
+
+USE Company;
+
+CREATE TABLE Employee (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    dept_id INT,
+    salary DECIMAL(10,2),
+    manager_id INT
+);
+
+INSERT INTO Employee VALUES 
+(101, 'Alice', 1, 60000, 01),
+(102, 'Bob', 1, 55000, 02),
+(103, 'Charlie', 2, 50000, 03),
+(104, 'David', 3, 45000, 04),
+(105, 'Eva', 1, 48000, 05);
+
+SELECT * FROM Employee;
+
+CREATE TABLE Department (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50),
+    location VARCHAR(50)
+);
+
+INSERT INTO Department VALUES 
+(1, 'IT', 'New York'),
+(2, 'HR', 'Chicago'),
+(3, 'Finance', 'Boston');
+
+SELECT * FROM Department;
+
+CREATE TABLE Project (
+    proj_id INT PRIMARY KEY,
+    proj_name VARCHAR(50),
+    dept_id INT,
+    budget DECIMAL(15,2)
+);
+
+INSERT INTO Project VALUES 
+(201, 'Website Revamp', 1, 500000),
+(202, 'Payroll System', 3, 300000),
+(203, 'Recruitment Drive', 2, 200000);
+
+SELECT * FROM Project;
+
+CREATE TABLE Works_On (
+    emp_id INT,
+    proj_id INT,
+    hours INT,
+    PRIMARY KEY (emp_id, proj_id)
+);
+
+INSERT INTO Works_On VALUES 
+(101, 201, 120),
+(102, 201, 100),
+(103, 203, 90),
+(105, 201, 80);
+
+SELECT * FROM Works_On;
+
+SELECT e.emp_name, d.dept_name 
+FROM Employee e 
+INNER JOIN Department d ON e.dept_id = d.dept_id;
+
+SELECT e.emp_name, p.proj_name 
+FROM Employee e 
+LEFT JOIN Works_On w ON e.emp_id = w.emp_id 
+LEFT JOIN Project p ON w.proj_id = p.proj_id;
+
+SELECT p.proj_name, e.emp_name 
+FROM Project p 
+RIGHT JOIN Works_On w ON p.proj_id = w.proj_id 
+RIGHT JOIN Employee e ON w.emp_id = e.emp_id;
+
+SELECT e.emp_name, p.proj_name 
+FROM Employee e 
+LEFT JOIN Works_On w ON e.emp_id = w.emp_id 
+LEFT JOIN Project p ON w.proj_id = p.proj_id 
+UNION ALL 
+SELECT e.emp_name, p.proj_name 
+FROM Project p 
+LEFT JOIN Works_On w ON p.proj_id = w.proj_id 
+LEFT JOIN Employee e ON w.emp_id = e.emp_id;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//practical code executed
+
+
+mysql> create database Company; Query OK, 1 row affected (0.153 sec) mysql> use Company; Database changed 
+mysql> CREATE TABLE Employee (emp_id INT PRIMARY KEY,emp_name VARCHAR(50),dept_id INT,salary DECIMAL(10,2),manager_id INT); Query OK, 0 rows affected (0.360 sec) mysql> INSERT INTO Employee VALUES (101, 'Alice', 1, 60000, 01),(102, 'Bob', 1, 55000, 02),(103, 'Charlie', 2, 50000, 03),(104, 'David', 3, 45000, 04),(105, 'Eva', 1, 48000, 05); 
+Query OK, 5 rows affected (0.094 sec) Records: 5  Duplicates: 0  Warnings: 0 mysql>  select * from Employee; 
+emp_id 	emp_name 	dept_id 	salary 	manager_id 
+101 	Alice 	1 	60000.00 	01 
+102 	Bob 	1 	55000.00 	02 
+103 	Charlie 	2 	50000.00 	03 
+104 	David 	3 	45000.00 	04 
+105 	Eva 	1 	48000.00 	05 
+ 
+5 rows in set (0.008 sec) 
+mysql> CREATE TABLE Department (dept_id INT PRIMARY KEY,dept_name VARCHAR(50),location VARCHAR(50)); Query OK, 0 rows affected (0.394 sec) mysql> INSERT INTO Department VALUES (1, 'IT', 'New York'),(2, 'HR', 'Chicago'),(3, 'Finance', 'Boston'); 
+Query OK, 3 rows affected (0.220 sec) 
+Records: 3  Duplicates: 0  Warnings: 0 
+ 
+ 
+ 
+mysql> select * from Department; 
+dept_id 	dept_name 	location 
+1 	IT 	New York 
+2 	HR 	Chicago 
+3 	Finance 	Boston 
+3 rows in set (0.007 sec) 
+mysql> CREATE TABLE Project (proj_id INT PRIMARY KEY,proj_name VARCHAR(50),dept_id INT,budget DECIMAL(15,2)); Query OK, 0 rows affected (0.274 sec) 
+mysql> INSERT INTO Project VALUES (201, 'Website Revamp', 1, 500000),(202, 'Payroll System', 3, 300000),(203, 'Recruitment Drive', 2, 200000); 
+Query OK, 3 rows affected (0.129 sec) Records: 3  Duplicates: 0  Warnings: 0 mysql> select * from Project; 
+proj_id 	proj_name 	dept_id 	budget 
+201 	Website Revamp 	1 	500000.00 
+202 	Payroll System 	3 	300000.00 
+203 	Recruitment Drive 	2 	200000.00 
+3	rows in set (0.009 sec) mysql> CREATE TABLE Works_On (emp_id INT,proj_id INT,hours INT,PRIMARY KEY (emp_id, proj_id)); 
+Query OK, 0 rows affected (0.263 sec) mysql> INSERT INTO Works_On VALUES (101, 201, 120),(102, 201, 100),(103, 203, 90),(105, 201, 80); 
+Query OK, 4 rows affected (0.104 sec) Records: 4  Duplicates: 0  Warnings: 0 mysql> select * from Works_On; 
+emp_id 	proj_id 	hours 
+101 	201 	120 
+102 	201 	100 
+103 	203 	90 
+105 	201 	80 
+4	rows in set (0.007 sec) 
+ 
+mysql> SELECT e.emp_name, d.dept_name 
+    -> FROM Employee e 
+    -> INNER JOIN Department d ON e.dept_id = d.dept_id; 
+ 
+emp_name 	dept_name 
+Alice 	IT 
+Bob 	IT 
+Charlie 	HR 
+David 	Finance 
+Eva 	IT 
+5	rows in set (0.007 sec) mysql> SELECT e.emp_name, p.proj_name 
+    -> FROM Employee e 
+    -> LEFT JOIN Works_On w ON e.emp_id = w.emp_id 
+    -> LEFT JOIN Project p ON w.proj_id = p.proj_id; 
+emp_name 	proj_name 
+Alice 	Website Revamp 
+Bob 	Website Revamp 
+Charlie 	Recruitment Drive 
+David 	NULL 
+Eva 	Website Revamp 
+5 rows in set (0.007 sec) 
+ 
+mysql> SELECT p.proj_name, e.emp_name 
+    -> FROM Project p 
+    -> RIGHT JOIN Works_On w ON p.proj_id = w.proj_id 
+    -> RIGHT JOIN Employee e ON w.emp_id = e.emp_id; 
+proj_name          	emp_name 
+Website Revamp     	Alice 
+Website Revamp     	Bob 
+Recruitment Drive 	Charlie 
+NULL 	David 
+Website Revamp     	Eva 
+5 rows in set (0.005 sec) 
+mysql> SELECT e.emp_name, p.proj_name 
+    -> FROM Employee e 
+    -> LEFT JOIN Works_On w ON e.emp_id = w.emp_id 
+    -> LEFT JOIN Project p ON w.proj_id = p.proj_id 
+    -> UNION ALL 
+    -> SELECT e.emp_name, p.proj_name 
+    -> FROM Project p 
+    -> LEFT JOIN Works_On w ON p.proj_id = w.proj_id 
+    -> LEFT JOIN Employee e ON w.emp_id = e.emp_id; 
+emp_name 	proj_name 
+Alice 	Website Revamp 
+Bob 	Website Revamp 
+Charlie 	Recruitment Drive 
+David 	NULL 
+Eva 	Website Revamp 
+Eva 	Website Revamp 
+Bob 	Website Revamp 
+Alice 	Website Revamp 
+NULL 	Payroll System 
+Charlie 	Recruitment Drive 
+ 
+10 rows in set (0.373 sec) 
+
+
+
+
+
+
+
+
+
+
+//explanation
+
+
+🟩 1️⃣ CREATE DATABASE Company;
+
+➡️ Ye command ek naya database banata hai jiska naam Company hai.
+Database ek container hota hai jisme hum tables, records, aur relationships store karte hain.
+
+🟩 2️⃣ USE Company;
+
+➡️ Isse hum MySQL ko bol rahe hain ki ab hum Company database ke andar kaam karenge.
+Aage ke sab tables isi database me banenge.
+
+🟩 3️⃣ CREATE TABLE Employee (...)
+
+➡️ Ye command ek Employee naam ka table banata hai.
+Isme employees ka data store hoga.
+
+Columns explanation:
+
+emp_id INT PRIMARY KEY → Har employee ka unique ID number.
+
+emp_name VARCHAR(50) → Employee ka naam (max 50 letters tak).
+
+dept_id INT → Ye batata hai employee kis department me kaam karta hai.
+
+salary DECIMAL(10,2) → Salary decimal format me (example: 60000.00).
+
+manager_id INT → Us employee ke manager ka ID number.
+
+🟩 4️⃣ INSERT INTO Employee VALUES (...)
+
+➡️ Ye command Employee table me 5 employees ka data insert karta hai.
+
+emp_id	emp_name	dept_id	salary	manager_id
+101	Alice	1	60000.00	01
+102	Bob	1	55000.00	02
+103	Charlie	2	50000.00	03
+104	David	3	45000.00	04
+105	Eva	1	48000.00	05
+🟩 5️⃣ SELECT * FROM Employee;
+
+➡️ Ye table ke saare rows aur columns show karta hai — matlab pura employee list.
+
+🟩 6️⃣ CREATE TABLE Department (...)
+
+➡️ Ye ek Department naam ka table banata hai jisme company ke departments ka data rahega.
+
+Columns:
+
+dept_id → Department ka unique ID.
+
+dept_name → Department ka naam (IT, HR, Finance etc).
+
+location → Department kahan located hai.
+
+🟩 7️⃣ INSERT INTO Department VALUES (...)
+
+➡️ Ye 3 departments ka data insert karta hai.
+
+dept_id	dept_name	location
+1	IT	New York
+2	HR	Chicago
+3	Finance	Boston
+🟩 8️⃣ SELECT * FROM Department;
+
+➡️ Department table ke sab records show karta hai.
+
+🟩 9️⃣ CREATE TABLE Project (...)
+
+➡️ Ye table projects ke data ke liye banaya gaya hai.
+
+Columns:
+
+proj_id → Unique project ID.
+
+proj_name → Project ka naam.
+
+dept_id → Kaunsa department ye project handle kar raha hai.
+
+budget → Project ka total budget.
+
+🟩 🔟 INSERT INTO Project VALUES (...)
+
+➡️ Ye 3 projects ka data insert karta hai.
+
+proj_id	proj_name	dept_id	budget
+201	Website Revamp	1	500000
+202	Payroll System	3	300000
+203	Recruitment Drive	2	200000
+🟩 11️⃣ CREATE TABLE Works_On (...)
+
+➡️ Ye table Employee aur Project ke beech ka relationship show karta hai.
+Matlab kaun employee kis project par kitne hours kaam kar raha hai.
+
+Columns:
+
+emp_id → Employee ka ID.
+
+proj_id → Project ka ID.
+
+hours → Us project par employee ne kitne ghante kaam kiya.
+
+PRIMARY KEY (emp_id, proj_id) → Combination unique hoga (same employee same project pe repeat nahi hoga).
+
+🟩 12️⃣ INSERT INTO Works_On VALUES (...)
+
+➡️ Ye data batata hai ki kaun employee kis project me involved hai.
+
+emp_id	proj_id	hours
+101	201	120
+102	201	100
+103	203	90
+105	201	80
+🟩 13️⃣ SELECT * FROM Works_On;
+
+➡️ Table ke saare records show karta hai.
+
+🟩 14️⃣ SELECT e.emp_name, d.dept_name FROM Employee e INNER JOIN Department d ON e.dept_id = d.dept_id;
+
+➡️ Ye INNER JOIN hai — matlab sirf un records ko show karega jahan Employee aur Department dono me matching dept_id hai.
+Output: employee ke saath uska department naam.
+
+emp_name	dept_name
+Alice	IT
+Bob	IT
+Charlie	HR
+David	Finance
+Eva	IT
+🟩 15️⃣ SELECT e.emp_name, p.proj_name ... LEFT JOIN ...
+
+➡️ Ye LEFT JOIN hai — sab employees show honge, chahe unka koi project ho ya na ho.
+Agar project nahi mila to NULL show karega.
+Example: David ka koi project nahi hai, to uske liye NULL aayega.
+
+🟩 16️⃣ SELECT p.proj_name, e.emp_name ... RIGHT JOIN ...
+
+➡️ Ye RIGHT JOIN hai — sab employees show karega jinke project data se match ho ya na ho.
+Basically ye reverse version hai previous query ka.
+
+🟩 17️⃣ SELECT ... UNION ALL ...
+
+➡️ Ye dono queries ka combined result show karta hai.
+UNION ALL matlab duplicate records bhi show honge (unlike simple UNION jo duplicates hata deta hai).
+Yani dono direction ke joins ka ek combined list ban gaya — employees + projects dono side se.

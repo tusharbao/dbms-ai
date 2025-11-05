@@ -1,0 +1,238 @@
+-- 1️⃣ Create Database
+CREATE DATABASE Student1;
+USE Student1;
+
+-- 2️⃣ Create Borrower Table
+CREATE TABLE Borrower (
+    Roll_no INT,
+    Name VARCHAR(50),
+    Date_of_Issue DATE,
+    Name_of_Book VARCHAR(50),
+    Status CHAR(1)
+);
+
+-- 3️⃣ Insert Records into Borrower
+INSERT INTO Borrower (Roll_no, Name, Date_of_Issue, Name_of_Book, Status)
+VALUES
+(1, 'Alice', '2025-09-15', 'C Programming', 'I'),
+(2, 'Bob', '2025-09-01', 'Data Structures', 'I'),
+(3, 'Charlie', '2025-08-15', 'DBMS', 'I'),
+(4, 'David', '2025-09-22', 'Python', 'I');
+
+-- 4️⃣ View Borrower Table
+SELECT * FROM Borrower;
+
+-- 5️⃣ Create Fine Table
+CREATE TABLE Fine (
+    Roll_no INT,
+    Date DATE,
+    Amt INT
+);
+
+-- 6️⃣ View Fine Table Description
+DESC Fine;
+
+-- 7️⃣ Create Stored Procedure for Fine Calculation
+DELIMITER $$
+
+CREATE PROCEDURE fine_calculation (IN rno INT, IN bname CHAR(20))
+BEGIN
+    -- Declare variables
+    DECLARE i_date DATE;
+    DECLARE diff INT DEFAULT 0;
+    DECLARE fine_amt INT DEFAULT 0;
+    DECLARE no_record CONDITION FOR SQLSTATE '02000';  -- No data found condition
+
+    -- Exception handler for no matching borrower record
+    DECLARE CONTINUE HANDLER FOR no_record
+    BEGIN
+        SELECT CONCAT('No issued book found for Roll_no: ', rno, ' and Book: ', bname) AS error_message;
+    END;
+
+    -- Exception handler for general SQL errors
+    DECLARE CONTINUE HANDLER FOR SQLEXCEPTION
+    BEGIN
+        SELECT 'An SQL exception occurred. Please check the tables and inputs.' AS error_message;
+    END;
+
+    -- Step 1: Get Date_of_Issue
+    SELECT Date_of_Issue INTO i_date
+    FROM Borrower
+    WHERE Roll_no = rno AND Name_of_Book = bname AND Status = 'I';
+
+    -- Step 2: Calculate number of days since issue date
+    SET diff = DATEDIFF(CURDATE(), i_date);
+
+    -- Step 3: Calculate fine
+    IF diff > 15 AND diff <= 30 THEN
+        SET fine_amt = (diff - 15) * 5;
+        INSERT INTO Fine VALUES (rno, CURDATE(), fine_amt);
+
+    ELSEIF diff > 30 THEN
+        SET fine_amt = (15 * 5) + ((diff - 30) * 50);
+        INSERT INTO Fine VALUES (rno, CURDATE(), fine_amt);
+    END IF;
+
+    -- Step 4: Update Status to 'R' (Returned)
+    UPDATE Borrower
+    SET Status = 'R'
+    WHERE Roll_no = rno AND Name_of_Book = bname;
+
+END $$
+
+DELIMITER ;
+
+-- 8️⃣ Test Procedure Calls
+CALL fine_calculation(3, 'DBMS');
+CALL fine_calculation(2, 'Data Structures');
+CALL fine_calculation(1, 'C Programming');
+CALL fine_calculation(4, 'Python');
+
+-- 9️⃣ View Fine Table after Calculations
+SELECT * FROM Fine;
+
+-- 🔟 View Borrower Table after Status Update
+SELECT * FROM Borrower;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//explanation
+
+1️⃣ Create Database
+CREATE DATABASE Student1;
+USE Student1;
+
+
+👉 Yah line ek new database “Student1” banati hai aur USE command se hum usi database me kaam kar rahe hain.
+
+2️⃣ Create Borrower Table
+CREATE TABLE Borrower (
+    Roll_no INT,
+    Name VARCHAR(50),
+    Date_of_Issue DATE,
+    Name_of_Book VARCHAR(50),
+    Status CHAR(1)
+);
+
+
+👉 Yah table un students ka record rakhta hai jinhone library se book li hai.
+
+Roll_no → student ka roll number
+
+Name → student ka naam
+
+Date_of_Issue → book issue ki date
+
+Name_of_Book → book ka naam
+
+Status → 'I' (Issued) ya 'R' (Returned)
+
+3️⃣ Insert Records
+INSERT INTO Borrower (...) VALUES (...);
+
+
+👉 Yah line 4 students ke record add karti hai jinhone books issue ki hain.
+Status sabka 'I' hai matlab abhi tak book return nahi hui.
+
+4️⃣ View Borrower Table
+SELECT * FROM Borrower;
+
+
+👉 Yah command poora Borrower table dikhata hai.
+
+5️⃣ Create Fine Table
+CREATE TABLE Fine (
+    Roll_no INT,
+    Date DATE,
+    Amt INT
+);
+
+
+👉 Yah table fine (penalty) record karne ke liye hai:
+
+Roll_no = kis student ka fine hai
+
+Date = fine lagne ki date
+
+Amt = fine amount
+
+6️⃣ View Fine Table Description
+DESC Fine;
+
+
+👉 Yah command table ka structure batata hai (columns ka naam, type, etc.)
+
+7️⃣ Create Stored Procedure
+CREATE PROCEDURE fine_calculation (IN rno INT, IN bname CHAR(20))
+
+
+👉 Yah procedure ek function jaise kaam karta hai.
+Jab koi student book return karta hai, tab yeh fine calculate karta hai.
+
+Inside the procedure:
+
+DECLARE se variables banaye gaye hain (like i_date, diff, fine_amt).
+
+no_record aur SQLEXCEPTION error handlers banaye gaye hain taaki agar koi galti ho to error message show ho.
+
+Steps inside procedure:
+
+Date of issue nikalna:
+
+SELECT Date_of_Issue INTO i_date
+FROM Borrower
+WHERE Roll_no = rno AND Name_of_Book = bname AND Status = 'I';
+
+
+Kitne din hue calculate karna:
+
+SET diff = DATEDIFF(CURDATE(), i_date);
+
+
+→ Current date aur issue date ka difference nikala gaya.
+
+Fine calculate karna:
+
+Agar 15 se zyada aur 30 se kam din → fine ₹5 per day.
+
+Agar 30 se zyada din → pehle 15 din ₹5/day, uske baad ₹50/day.
+
+Fine amount ko Fine table me insert kar diya jata hai.
+
+Status update karna (R = Returned):
+
+UPDATE Borrower
+SET Status = 'R'
+WHERE Roll_no = rno AND Name_of_Book = bname;
+
+8️⃣ Procedure Test Calls
+CALL fine_calculation(3, 'DBMS');
+CALL fine_calculation(2, 'Data Structures');
+
+
+👉 Yah procedure ko call karne ke liye commands hain.
+Har call me ek student ka fine calculate hota hai.
+
+9️⃣ View Fine Table
+SELECT * FROM Fine;
+
+
+👉 Fine table me ab calculate hua fine dikhega.
+
+🔟 View Borrower Table
+SELECT * FROM Borrower;
+
+
+👉 Borrower table me ab Status = 'R' show hoga jinke fine calculate ho chuke hain (matlab unhone book return kar di).

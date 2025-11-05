@@ -1,0 +1,129 @@
+#AI 1
+
+def input_graph():
+    graph = {}
+    n = int(input("Enter number of nodes: "))
+    for _ in range(n):
+        node = input("Enter node label: ")
+        neighbors = input(f"Enter neighbors of {node} separated by space: ").split()
+        graph[node] = neighbors
+    return graph
+
+def bfs(graph, start_node):
+    visited = []
+    queue = []
+    visited.append(start_node)
+    queue.append(start_node)
+    print("Breadth-First Search:")
+    while queue:
+        m = queue.pop(0)
+        print(m, end=" ")
+        for neighbor in graph.get(m, []):
+            if neighbor not in visited:
+                visited.append(neighbor)
+                queue.append(neighbor)
+    print()
+
+def dfs(graph, node, visited=None):
+    if visited is None:
+        visited = set()
+        print("Depth-First Search:")
+    if node not in visited:
+        print(node, end=" ")
+        visited.add(node)
+        for neighbor in graph.get(node, []):
+            dfs(graph, neighbor, visited)
+
+graph = input_graph()
+start = input("Enter starting node: ")
+bfs(graph, start)
+dfs(graph, start)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'''def input_graph():   # function define kar rahe hain graph input lene ke liye
+    graph = {}   # ek empty dictionary banayi jisme nodes aur unke neighbors store honge
+    n = int(input("Enter number of nodes: "))   # user se total nodes ka number liya
+
+    for _ in range(n):   # loop chalayenge jitni baar nodes hain
+        node = input("Enter node label: ")   # har node ka naam lenge (jaise A, B, C)
+        neighbors = input(f"Enter neighbors of {node} separated by space: ").split()  
+        # user se node ke connected nodes (neighbors) lenge aur space se split karenge
+        graph[node] = neighbors   # dictionary me node aur uske neighbors store kar diye
+    return graph   # complete graph return kar diya
+
+
+def bfs(graph, start_node):   # BFS function define kiya
+    visited = []   # list banayi jisme visited nodes rakhenge
+    queue = []     # list banayi jisme queue rakhenge (FIFO order)
+
+    visited.append(start_node)   # starting node ko visited me daala
+    queue.append(start_node)     # aur queue me bhi daala
+
+    print("Breadth-First Search:")   # BFS traversal print karne ka heading
+
+    while queue:   # jab tak queue khali nahi hoti tab tak loop chalega
+        m = queue.pop(0)   # queue ke first element ko nikala (FIFO)
+        print(m, end=" ")  # current node print kiya
+
+        for neighbor in graph.get(m, []):   # current node ke neighbors check kiye
+            if neighbor not in visited:     # agar neighbor pehle visit nahi hua
+                visited.append(neighbor)    # usse visited me daala
+                queue.append(neighbor)      # aur queue me bhi daala
+    print()   # ek new line print kar di
+
+
+def dfs(graph, node, visited=None):   # DFS function define kiya recursion ke liye
+    if visited is None:   # agar visited list pehli baar ban rahi hai
+        visited = set()   # to ek empty set banaya visited nodes ke liye
+        print("Depth-First Search:")  # DFS traversal heading print kiya
+
+    if node not in visited:   # agar current node visit nahi hua hai
+        print(node, end=" ")  # node print kiya
+        visited.add(node)     # node ko visited me add kiya
+
+        for neighbor in graph.get(node, []):   # current node ke neighbors check kiye
+            dfs(graph, neighbor, visited)      # har neighbor ke liye DFS recursively call kiya
+
+
+graph = input_graph()   # user se graph input liya function ke through
+start = input("Enter starting node: ")   # starting node input liya
+bfs(graph, start)   # BFS function call kiya
+dfs(graph, start)   # DFS function call kiya
+
+
+Final Output Example:
+Enter number of nodes: 3
+Enter node label: A
+Enter neighbors of A separated by space: B C
+Enter node label: B
+Enter neighbors of B separated by space: A
+Enter node label: C
+Enter neighbors of C separated by space: A
+Enter starting node: A
+
+
+Output:
+
+Breadth-First Search:
+A B C
+Depth-First Search:
+A B C
+'''

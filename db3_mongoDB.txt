@@ -1,0 +1,317 @@
+test>show dbs
+// 1️⃣ Switch or create database
+use db_company;
+
+// 2️⃣ Create a collection
+db.createCollection("employee");
+
+// 3️⃣ Insert one document
+db.employee.insertOne({
+  emp_id: 101,
+  emp_name: "John",
+  emp_address: "Pune",
+  emp_age: 28,
+  emp_department: "Sales",
+  emp_email: "john@example.com"
+});
+
+// 4️⃣ Insert multiple documents
+db.employee.insertMany([
+  {
+    emp_id: 102,
+    emp_name: "Alice",
+    emp_address: "Mumbai",
+    emp_age: 32,
+    emp_department: "Marketing",
+    emp_email: "alice@example.com"
+  },
+  {
+    emp_id: 103,
+    emp_name: "Bob",
+    emp_address: "Delhi",
+    emp_age: 24,
+    emp_department: "IT",
+    emp_email: "bob@example.com"
+  },
+  {
+    emp_id: 104,
+    emp_name: "Clara",
+    emp_address: "Bangalore",
+    emp_age: 29,
+    emp_department: "HR",
+    emp_email: "clara@example.com"
+  },
+  {
+    emp_id: 105,
+    emp_name: "David",
+    emp_address: "Chennai",
+    emp_age: 35,
+    emp_department: "Finance",
+    emp_email: "david@example.com"
+  },
+  {
+    emp_id: 106,
+    emp_name: "Eva",
+    emp_address: "Hyderabad",
+    emp_age: 30,
+    emp_department: "Support",
+    emp_email: "eva@example.com"
+  }
+]);
+
+// 5️⃣ Display all documents (formatted)
+db.employee.find().pretty();
+
+// 6️⃣ Count total employees
+db.employee.countDocuments();
+
+// 7️⃣ Update email for John (emp_id = 101)
+db.employee.updateOne(
+  { emp_id: 101 },
+  { $set: { emp_email: "john.newemail@example.com" } }
+);
+
+// 8️⃣ Delete record of David (emp_id = 105)
+db.employee.deleteOne({ emp_id: 105 });
+
+// 9️⃣ Display all documents after update & delete
+db.employee.find().pretty();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//executed code
+test> show dbs Employee    72.00 KiB admin       40.00 KiB class       80.00 KiB college     72.00 KiB company     80.00 KiB config      48.00 KiB 
+db_company  48.00 KiB 
+local       80.00 KiB test         8.00 KiB 
+test> use db-company switched to db db-company db-company> db.createCollection("Employee") 
+{ ok: 1 } 
+ 
+db-company> db.employee.insert( 
+...   { 
+...     "emp_id": 101, 
+...     "emp_name": "John", 
+...     "emp_address": "Pune", 
+...     "emp_age": 28, 
+...     "emp_department": "Sales", 
+...     "emp_email": "john@example.com" 
+...   }) 
+{ 
+  acknowledged: true,   insertedIds: { '0': ObjectId('68d4f963ab24801b22eec4af') } 
+} 
+db-company> db.employee.insertMany([ 
+...     { 
+...     "emp_id": 102, 
+...     "emp_name": "Alice", 
+...     "emp_address": "Mumbai", 
+...     "emp_age": 32, 
+...     "emp_department": "Marketing", 
+...     "emp_email": "alice@example.com" 
+...   }, 
+...   { 
+...     "emp_id": 103, 
+...     "emp_name": "Bob", 
+...     "emp_address": "Delhi", 
+...     "emp_age": 24, 
+...     "emp_department": "IT", 
+...     "emp_email": "bob@example.com" 
+...   }, 
+...   { 
+...     "emp_id": 104, 
+...     "emp_name": "Clara", 
+...     "emp_address": "Bangalore", 
+...     "emp_age": 29, 
+...     "emp_department": "HR", 
+...     "emp_email": "clara@example.com" 
+...   }, 
+...   { 
+...     "emp_id": 105, 
+...     "emp_name": "David", 
+...     "emp_address": "Chennai", 
+...     "emp_age": 35, 
+...     "emp_department": "Finance", 
+...     "emp_email": "david@example.com" 
+...   }, 
+...   { 
+...     "emp_id": 106, 
+...     "emp_name": "Eva", 
+...     "emp_address": "Hyderabad", 
+...     "emp_age": 30, 
+...     "emp_department": "Support", 
+...     "emp_email": "eva@example.com" 
+...   } 
+... ]); 
+{ 
+  acknowledged: true,   insertedIds: { 
+    '0': ObjectId('68d4f97dab24801b22eec4b0'), 
+    '1': ObjectId('68d4f97dab24801b22eec4b1'), 
+    '2': ObjectId('68d4f97dab24801b22eec4b2'), 
+    '3': ObjectId('68d4f97dab24801b22eec4b3'), 
+    '4': ObjectId('68d4f97dab24801b22eec4b4') 
+  } 
+} 
+db-company> db.employee.find().pretty() 
+[ 
+  { 
+    _id: ObjectId('68d4f963ab24801b22eec4af'),     emp_id: 101,     emp_name: 'John',     emp_address: 'Pune',     emp_age: 28,     emp_department: 'Sales',     emp_email: 'john@example.com' 
+  }, 
+  { 
+    _id: ObjectId('68d4f97dab24801b22eec4b0'),     emp_id: 102,     emp_name: 'Alice',     emp_address: 'Mumbai',     emp_age: 32,     emp_department: 'Marketing',     emp_email: 'alice@example.com' 
+  }, 
+  { 
+    _id: ObjectId('68d4f97dab24801b22eec4b1'),     emp_id: 103,     emp_name: 'Bob',     emp_address: 'Delhi',     emp_age: 24,     emp_department: 'IT',     emp_email: 'bob@example.com' 
+  }, 
+  { 
+    _id: ObjectId('68d4f97dab24801b22eec4b2'),     emp_id: 104, 
+    emp_name: 'Clara',     emp_address: 'Bangalore',     emp_age: 29,     emp_department: 'HR',     emp_email: 'clara@example.com' 
+  }, 
+  { 
+    _id: ObjectId('68d4f97dab24801b22eec4b3'),     emp_id: 105,     emp_name: 'David',     emp_address: 'Chennai',     emp_age: 35,     emp_department: 'Finance',     emp_email: 'david@example.com' 
+  }, 
+  { 
+    _id: ObjectId('68d4f97dab24801b22eec4b4'),     emp_id: 106,     emp_name: 'Eva',     emp_address: 'Hyderabad',     emp_age: 30,     emp_department: 'Support',     emp_email: 'eva@example.com' 
+  } 
+] 
+db-company> db.employee.count() 
+6 
+db-company> db.employee.update( 
+...   { "emp_id": 101 }, 
+...   { $set: { "emp_email": "john.newemail@example.com" } } 
+... ) ... 
+DeprecationWarning: Collection.update() is deprecated. Use updateOne, updateMany, or bulkWrite. 
+{ 
+  acknowledged: true,   insertedId: null,   matchedCount: 1,   modifiedCount: 1,   upsertedCount: 0 
+} 
+db-company> db.employee.remove({ "emp_id": 105 }) 
+DeprecationWarning: Collection.remove() is deprecated. Use deleteOne, deleteMany, findOneAndDelete, or bulkWrite. { acknowledged: true, deletedCount: 1 } db-company> 
+(To exit, press Ctrl+C again or Ctrl+D or type .exit) db-company> db.employee.find().pretty() 
+[ 
+  { 
+    _id: ObjectId('68d4f963ab24801b22eec4af'),     emp_id: 101,     emp_name: 'John',     emp_address: 'Pune',     emp_age: 28,     emp_department: 'Sales',     emp_email: 'john.newemail@example.com'   }, 
+  { 
+    _id: ObjectId('68d4f97dab24801b22eec4b0'),     emp_id: 102,     emp_name: 'Alice',     emp_address: 'Mumbai',     emp_age: 32,     emp_department: 'Marketing',     emp_email: 'alice@example.com' 
+  }, 
+  { 
+    _id: ObjectId('68d4f97dab24801b22eec4b1'),     emp_id: 103,     emp_name: 'Bob',     emp_address: 'Delhi',     emp_age: 24,     emp_department: 'IT',     emp_email: 'bob@example.com' 
+  }, 
+  { 
+    _id: ObjectId('68d4f97dab24801b22eec4b2'),     emp_id: 104,     emp_name: 'Clara',     emp_address: 'Bangalore',     emp_age: 29,     emp_department: 'HR',     emp_email: 'clara@example.com' 
+  }, 
+  { 
+    _id: ObjectId('68d4f97dab24801b22eec4b4'),     emp_id: 106,     emp_name: 'Eva',     emp_address: 'Hyderabad',     emp_age: 30,     emp_department: 'Support',     emp_email: 'eva@example.com' 
+  } 
+] 
+db-company> 
+
+
+
+
+
+
+
+
+
+//explanation
+
+
+🟩 show dbs
+
+➡️ Ye command MongoDB server me jitne databases hain sab list karta hai.
+(MysQL me SHOW DATABASES; jaisa.)
+
+🟩 use db_company
+
+➡️ Agar db_company database exist karta hai to MongoDB usme switch karega.
+Agar nahi karta to naya database create kar dega jab pehli baar koi collection banayenge.
+
+🟩 db.createCollection("employee")
+
+➡️ Ye ek nayi collection banata hai jiska naam employee hai.
+Collection = MySQL table
+Document = MySQL row
+Yani employee collection me employees ke records store honge.
+
+🟩 db.employee.insertOne({...})
+
+➡️ Ye command ek single document (record) insert karta hai employee collection me.
+Yahan John ka data add kiya gaya hai:
+
+{
+  emp_id: 101,
+  emp_name: "John",
+  emp_address: "Pune",
+  emp_age: 28,
+  emp_department: "Sales",
+  emp_email: "john@example.com"
+}
+
+🟩 db.employee.insertMany([...])
+
+➡️ Ye ek saath multiple documents insert karta hai.
+Yahan 5 employees (Alice, Bob, Clara, David, Eva) ka data ek hi command me add hua hai.
+
+🟩 db.employee.find().pretty()
+
+➡️ Ye saare documents show karta hai employee collection ke andar.
+.pretty() output ko readable format me dikhata hai (JSON jaisa structure).
+
+🟩 db.employee.countDocuments()
+
+➡️ Ye batata hai ki employee collection me total kitne records (documents) hain.
+Example: 6 employees insert hue → output 6.
+
+🟩 db.employee.updateOne({ emp_id: 101 }, { $set: { emp_email: "john.newemail@example.com" } })
+
+➡️ Ye update command hai.
+{ emp_id: 101 } → ye condition batata hai kis record ko update karna hai.
+$set → ye field update karta hai.
+Yani John (emp_id 101) ka email change ho jayega “john.newemail@example.com
+” me.
+
+🟩 db.employee.deleteOne({ emp_id: 105 })
+
+➡️ Ye command ek record delete karta hai jahan emp_id 105 hai.
+Yani David ka record collection se remove ho jayega.
+
+🟩 db.employee.find().pretty()
+
+➡️ Ye dobara sab records show karta hai, taaki hum dekh saken ki
+
+John ka email update ho gaya hai
+
+David ka record delete ho chuka hai
+
+🟢 Final Summary:
+Command	Kaam
+show dbs	sab databases dikhata hai
+use db_company	selected database par kaam karta hai
+createCollection	new collection banata hai
+insertOne	ek document add karta hai
+insertMany	multiple documents add karta hai
+find().pretty()	sab data readable form me dikhata hai
+countDocuments()	total records count karta hai
+updateOne()	ek record me field update karta hai
+deleteOne()	ek record delete karta hai
+
+💡 MongoDB vs MySQL simple difference:
+MySQL → tables (rows & columns)
+MongoDB → collections (documents & fields)

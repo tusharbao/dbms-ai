@@ -1,0 +1,80 @@
+# Practical No. 5 - Simple Bank Chatbot
+
+print("Welcome to SmartBank Assistant! (Type 'bye' to exit)")
+
+while True:
+    user = input("You: ").lower()  # User ka input lowercase me lo
+
+    if "hello" in user or "hi" in user:
+        print("Bot: Hello! Welcome to SmartBank. How can I help you?")
+    elif "balance" in user:
+        print("Bot: You can check your balance using our mobile app or ATM.")
+    elif "loan" in user:
+        print("Bot: We offer personal, car, and home loans at low interest rates.")
+    elif "account" in user:
+        print("Bot: You can open a savings or current account easily online.")
+    elif "card" in user or "atm" in user:
+        print("Bot: Debit and Credit cards can be requested through your branch or app.")
+    elif "help" in user:
+        print("Bot: I can help with balance, loans, cards, and account queries.")
+    elif "thanks" in user:
+        print("Bot: you are most welcome!")
+    elif "bye" in user or "exit" in user:
+        print("Bot: Thank you for banking with us! Have a great day!")
+        break
+    else:
+        print("Bot: Sorry, I dont get that. Could you please rephrase?")
+        
+        
+        
+        
+'''print("Welcome to SmartBank Assistant! (Type 'bye' to exit)")  
+# Jab program start hota hai, user ko welcome message show hota hai
+
+while True:  # Infinite loop jab tak user 'bye' nahi bolta
+    user = input("You: ").lower()  
+    # User se input lete hain aur sab characters lowercase me convert karte hain
+    # taaki comparison easy ho (e.g. 'Hi' aur 'hi' same treat ho)
+
+    if "hello" in user or "hi" in user:  
+        # Agar user greeting kare to bot friendly reply dega
+        print("Bot: Hello! Welcome to SmartBank. How can I help you?")
+    elif "balance" in user:  
+        # Agar user balance ke baare me pooche
+        print("Bot: You can check your balance using our mobile app or ATM.")
+    elif "loan" in user:  
+        # Agar user loan related pooche
+        print("Bot: We offer personal, car, and home loans at low interest rates.")
+    elif "account" in user:  
+        # Agar user account open karne ke baare me pooche
+        print("Bot: You can open a savings or current account easily online.")
+    elif "card" in user or "atm" in user:  
+        # Agar user card ya ATM related pooche
+        print("Bot: Debit and Credit cards can be requested through your branch or app.")
+    elif "help" in user:  
+        # Agar user help likhe
+        print("Bot: I can help with balance, loans, cards, and account queries.")
+    elif "bye" in user or "exit" in user:  
+        # Agar user bye kahe to chatbot polite exit kare
+        print("Bot: Thank you for banking with us! Have a great day!")
+        break  # Loop stop kar do (program khatam)
+    else:
+        # Agar koi unknown input aata hai to bot friendly error message deta hai
+        print("Bot: Sorry, I didn’t get that. Could you please rephrase?")        
+        
+        
+        output
+        
+        Welcome to SmartBank Assistant! (Type 'bye' to exit)
+You: hi
+Bot: Hello! Welcome to SmartBank. How can I help you?
+You: I want to know about loan
+Bot: We offer personal, car, and home loans at low interest rates.
+You: what about ATM card?
+Bot: Debit and Credit cards can be requested through your branch or app.
+You: how to check my balance?
+Bot: You can check your balance using our mobile app or ATM.
+You: ok thanks
+Bot: you are most welcome!
+You: bye
+Bot: Thank you for banking with us! Have a great day!'''

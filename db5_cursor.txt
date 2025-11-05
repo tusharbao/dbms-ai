@@ -1,0 +1,279 @@
+-- 1️⃣ Create Database
+CREATE DATABASE Student2;
+USE Student2;
+
+-- 2️⃣ Create Old Roll Call Table
+CREATE TABLE o_rollcall (
+    roll_no INT PRIMARY KEY,
+    name VARCHAR(20),
+    address VARCHAR(20)
+);
+
+-- 3️⃣ Insert Records into Old Roll Call
+INSERT INTO o_rollcall VALUES
+(1, 'Hitesh', 'Nandura'),
+(2, 'Piyush', 'MP'),
+(3, 'Ashley', 'Nsk');
+
+-- 4️⃣ Create New Roll Call Table
+CREATE TABLE n_rollcall (
+    roll_no INT PRIMARY KEY,
+    name VARCHAR(20),
+    address VARCHAR(20)
+);
+
+-- 5️⃣ Insert Records into New Roll Call
+INSERT INTO n_rollcall VALUES
+(3, 'Ashley', 'Nsk'),
+(4, 'Kalpesh', 'Dhule'),
+(5, 'Abhi', 'Satara');
+
+-- 6️⃣ View Tables Before Merge
+SELECT * FROM o_rollcall;
+SELECT * FROM n_rollcall;
+
+-- 7️⃣ Create Stored Procedure to Merge Roll Call
+DELIMITER //
+
+CREATE PROCEDURE merge_rollcall(IN p_roll_no INT)
+BEGIN
+    DECLARE v_roll_no INT;
+    DECLARE v_name VARCHAR(20);
+    DECLARE v_address VARCHAR(20);
+    DECLARE done INT DEFAULT FALSE;
+
+    -- Cursor for selecting new records with roll_no greater than parameter
+    DECLARE cur CURSOR FOR
+        SELECT roll_no, name, address
+        FROM n_rollcall
+        WHERE roll_no > p_roll_no
+        ORDER BY roll_no;
+
+    -- Handler when no more rows are found
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+
+    OPEN cur;
+
+    read_loop: LOOP
+        FETCH cur INTO v_roll_no, v_name, v_address;
+        IF done THEN
+            LEAVE read_loop;
+        END IF;
+
+        -- Insert only if roll_no does not already exist in old table
+        IF NOT EXISTS (SELECT 1 FROM o_rollcall WHERE roll_no = v_roll_no) THEN
+            INSERT INTO o_rollcall (roll_no, name, address)
+            VALUES (v_roll_no, v_name, v_address);
+        END IF;
+    END LOOP;
+
+    CLOSE cur;
+END //
+
+DELIMITER ;
+
+-- 8️⃣ Call Procedure to Merge Data (merge all roll numbers greater than 2)
+CALL merge_rollcall(2);
+
+-- 9️⃣ View Updated Old Roll Call Table
+SELECT * FROM o_rollcall ORDER BY roll_no;
+
+
+
+
+
+
+
+//explanation
+
+1️⃣ Create Database
+CREATE DATABASE Student2;
+USE Student2;
+
+
+👉 Yeh command ek naya database "Student2" banata hai aur USE se hum uske andar kaam karne lagte hain.
+
+2️⃣ Create Old Roll Call Table
+CREATE TABLE o_rollcall (
+    roll_no INT PRIMARY KEY,
+    name VARCHAR(20),
+    address VARCHAR(20)
+);
+
+
+👉 Yeh ek purani roll call table hai — o_rollcall.
+Isme 3 columns hain:
+
+roll_no (unique student number)
+
+name
+
+address
+
+3️⃣ Insert Records into Old Roll Call
+INSERT INTO o_rollcall VALUES
+(1, 'Hitesh', 'Nandura'),
+(2, 'Piyush', 'MP'),
+(3, 'Ashley', 'Nsk');
+
+
+👉 Yeh purani table me 3 students ke records insert karta hai.
+
+4️⃣ Create New Roll Call Table
+CREATE TABLE n_rollcall (
+    roll_no INT PRIMARY KEY,
+    name VARCHAR(20),
+    address VARCHAR(20)
+);
+
+
+👉 Yeh nayi roll call table hai — n_rollcall, jisme same structure hai.
+
+5️⃣ Insert Records into New Roll Call
+INSERT INTO n_rollcall VALUES
+(3, 'Ashley', 'Nsk'),
+(4, 'Kalpesh', 'Dhule'),
+(5, 'Abhi', 'Satara');
+
+
+👉 Nayi table me 3 records add hue — notice karo 3 duplicate hai (Ashley dono tables me hai).
+
+6️⃣ View Tables Before Merge
+SELECT * FROM o_rollcall;
+SELECT * FROM n_rollcall;
+
+
+👉 Dono tables ka data dekhne ke liye.
+
+7️⃣ Create Stored Procedure to Merge Roll Call
+
+Yeh part important hai 👇
+
+DELIMITER //
+CREATE PROCEDURE merge_rollcall(IN p_roll_no INT)
+BEGIN
+
+
+👉 Hum ek stored procedure bana rahe hain jiska naam merge_rollcall hai.
+Yeh ek input leta hai — p_roll_no (parameter).
+
+Cursor setup
+DECLARE cur CURSOR FOR
+    SELECT roll_no, name, address
+    FROM n_rollcall
+    WHERE roll_no > p_roll_no
+    ORDER BY roll_no;
+
+
+👉 Cursor ek pointer jaisa hota hai — yeh n_rollcall table ke un records ko select karega jinke roll number given parameter se bade hain (for example, > 2).
+
+Handler and loop
+DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+
+
+👉 Jab cursor ke saare rows khatam ho jaayein, to done = TRUE set hota hai (loop stop karne ke liye).
+
+Main loop
+read_loop: LOOP
+    FETCH cur INTO v_roll_no, v_name, v_address;
+    IF done THEN
+        LEAVE read_loop;
+    END IF;
+
+
+👉 Cursor har row read karta hai aur variables me daalta hai.
+Jab records khatam ho jaayein, loop se bahar nikalta hai.
+
+Insert condition
+IF NOT EXISTS (SELECT 1 FROM o_rollcall WHERE roll_no = v_roll_no) THEN
+    INSERT INTO o_rollcall (roll_no, name, address)
+    VALUES (v_roll_no, v_name, v_address);
+END IF;
+
+
+👉 Agar old table me same roll number nahi hai, tabhi new record insert hota hai.
+(duplicate roll numbers avoid karne ke liye)
+
+Close cursor
+CLOSE cur;
+END //
+DELIMITER ;
+
+
+👉 Cursor band kar diya aur procedure complete hua.
+
+8️⃣ Call Procedure
+CALL merge_rollcall(2);
+
+
+👉 Procedure ko call kiya jaha parameter 2 diya — iska matlab:
+sirf un new students ko merge karo jinke roll number 2 se bade hain (matlab 3, 4, 5).
+
+9️⃣ View Updated Table
+SELECT * FROM o_rollcall ORDER BY roll_no;
+
+
+👉 Ab old table (o_rollcall) me naye students (4, 5) add ho gaye honge.
+Result me aayega:
+
+1 Hitesh  Nandura
+2 Piyush  MP
+3 Ashley  Nsk
+4 Kalpesh Dhule
+5 Abhi    Satara
+
+
+
+
+
+//executed code
+mysql> create database Student2; Query OK, 1 row affected (0.145 sec) 
+mysql> CREATE TABLE o_rollcall (roll_no INT PRIMARY KEY,name VARCHAR(20),address VARCHAR(20)); 
+Query OK, 0 rows affected (0.349 sec) mysql> select * from o_rollcall; 
+roll_no 	name 	address 
+1 	Hitesh 	Nandura 
+2 	Piyush 	MP 
+3 	Ashley 	Nsk 
+3 rows in set (0.007 sec) 
+ 
+mysql> INSERT INTO n_rollcall VALUES (3, 'Ashley', 'Nsk'),(4, 'Kalpesh', 'Dhule'),(5, 'Abhi', 'Satara'); 
+Query OK, 3 rows affected (0.138 sec) Records: 3  Duplicates: 0  Warnings: 0 mysql> select * from n_rollcall; 
+roll_no 	name 	address 
+3 	Ashley 	Nsk 
+4 	Kalpesh 	Dhule 
+5 	Abhi 	Satara 
+3 rows in set (0.008 sec) 
+ 
+mysql> DELIMITER // mysql> CREATE PROCEDURE merge_rollcall(IN p_roll_no INT) 
+    -> BEGIN 
+    ->   DECLARE v_roll_no INT; 
+    ->   DECLARE v_name VARCHAR(20); 
+    ->   DECLARE v_address VARCHAR(20); 
+    ->   DECLARE done INT DEFAULT FALSE; 
+    ->   DECLARE cur CURSOR FOR 
+    ->     SELECT roll_no, name, address FROM n_rollcall WHERE roll_no > p_roll_no ORDER BY roll_no; 
+    ->   DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE; 
+    ->   OPEN cur; 
+    ->   read_loop: LOOP 
+    ->     FETCH cur INTO v_roll_no, v_name, v_address; 
+    ->     IF done THEN 
+    ->       LEAVE read_loop; 
+    ->     END IF; 
+    ->     IF NOT EXISTS (SELECT 1 FROM o_rollcall WHERE roll_no = v_roll_no) THEN 
+    ->       INSERT INTO o_rollcall (roll_no, name, address) 
+    ->       VALUES (v_roll_no, v_name, v_address); 
+    ->     END IF; 
+    ->   END LOOP; 
+    ->   CLOSE cur; 
+    -> END // 
+mysql> DELIMITER ; 
+Query OK, 0 rows affected (0.098 sec) 
+ 
+mysql> SELECT * FROM o_rollcall ORDER BY roll_no; 
+roll_no 	| name     	address 
+1 	Hitesh 	Nandura 
+2 	Piyush 	MP 
+3 	Ashley 	Nsk 
+4 	Kalpesh 	Dhule 
+5 	Abhi 	Satara 
+5 rows in set (0.011 sec) 
